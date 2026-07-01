@@ -30,6 +30,7 @@ wheels/
 
 # Parakeet Server
 models/
+_models/
 temp_uploads/
 server.log
 *.log

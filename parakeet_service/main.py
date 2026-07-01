@@ -7,14 +7,19 @@ from fastapi import FastAPI
 
 from .batchworker import build_worker
 from .config import AUDIO_WORKERS, DEFAULT_MODEL, logger
+from .chunker import _get_vad
 from .model import get_model, load_model
 from .routes import router
+from .stream_routes import router as stream_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Lifespan startup: loading default model")
     load_model(DEFAULT_MODEL)
+    # Pre-warm Silero VAD so the first streaming /ws connection doesn't block
+    # the event loop (and time out its handshake) loading/downloading it.
+    _get_vad()
     app.state.worker = build_worker(get_model)
     await app.state.worker.start()
     app.state.audio_pool = ThreadPoolExecutor(
@@ -37,6 +42,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     app.include_router(router)
+    app.include_router(stream_router)
     return app
 
 

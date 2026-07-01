@@ -29,6 +29,12 @@ def main() -> None:
         workers=workers,
         log_level=log_level,
         access_log=False,
+        # uvicorn's own websocket keepalive ping (independent of any client-side
+        # ping) was force-closing the /ws connection whenever the server took
+        # >20s to reply during a busy inference/GPU-contended stretch. Streaming
+        # mic frames already prove liveness, so disable it.
+        ws_ping_interval=None,
+        ws_ping_timeout=None,
     )
 
 

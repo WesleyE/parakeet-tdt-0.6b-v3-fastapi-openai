@@ -58,6 +58,8 @@ CHUNK_MIN_SEC = float(os.getenv("PARAKEET_CHUNK_MIN_SEC", "20"))
 VAD_THRESHOLD = float(os.getenv("PARAKEET_VAD_THRESHOLD", "0.5"))
 VAD_MIN_SILENCE_MS = int(os.getenv("PARAKEET_VAD_MIN_SILENCE_MS", "400"))
 VAD_SPEECH_PAD_MS = int(os.getenv("PARAKEET_VAD_SPEECH_PAD_MS", "120"))
+# Streaming-only: hard cap on a single utterance before a forced flush.
+VAD_MAX_SPEECH_MS = int(os.getenv("PARAKEET_VAD_MAX_SPEECH_MS", "8000"))
 
 # Providers
 USE_GPU = os.getenv("PARAKEET_USE_GPU", "true").lower()  # auto|true|false
